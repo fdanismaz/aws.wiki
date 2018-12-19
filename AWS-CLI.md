@@ -25,3 +25,13 @@ After setting your AWS CLI configurations, now you can run AWS commands like:
 $aws s3 ls
 $aws s3 ls --profile myname
 ```
+
+# Using AWS CLI Configuration in Java
+`ProfileCredentialsProvider` can be used for AWS authentication like the following:
+```
+AmazonS3 s3Client = AmazonS3ClientBuilder.standard()
+                .withRegion("eu-west-1")
+                .withCredentials(new ProfileCredentialsProvider("myname"))
+                .build();
+```
+If you don't provide any value for the profile parameter to the `ProfileCredentialsProvider` it will use the default configuration (the configuration that you make with the `aws configure` command without any parameter)
